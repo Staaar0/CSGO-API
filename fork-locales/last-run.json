@@ -1,11 +1,11 @@
 {
   "status": "validated",
   "sources": {
-    "upstream": "ea5456ff0f9cac8db3d60e3a91a652ff5944128e",
-    "file-tracker": "f43be4f64fb64c253c6619d35bfbbc94d2e14951",
-    "image-tracker": "b28d0c094837da72de5c181bf8ed443bf6876c18"
+    "upstream": "4f6ed46b12ca7646f779c2b0bbdac5d31759c0bc",
+    "file-tracker": "94e3d94d583b9939934d25479565d51d22e28c43",
+    "image-tracker": "b078a0d6f6ad9655c76068de7511283b509b3acf"
   },
-  "dataset_sha256": "82d321713288038096a9d0e347a4a2e27b32dcc42244c7b37a940275aba408c2",
+  "dataset_sha256": "cd8ff7e625a25a5a963444df087ffbe545d46aabb8857c6ade14c56cbfab03ff",
   "locales": [
     "en",
     "zh-CN",
@@ -156,9 +156,9 @@
     {
       "locale": "bg",
       "file": "all.json.gz",
-      "uncompressed_sha256": "e580777700cdf4dcfe63e56011d678cc2b89a2e62da496537a6c3f988a062b95",
-      "uncompressed_bytes": 108900586,
-      "compressed_bytes": 6088206
+      "uncompressed_sha256": "3a874696a923e1903fd83e1c6ecc5bf952a1b9a21f8f48120ae6fb80d98bb34e",
+      "uncompressed_bytes": 109222492,
+      "compressed_bytes": 6188034
     }
   ],
   "spelling_certified": false
