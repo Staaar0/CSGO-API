@@ -1,11 +1,11 @@
 {
   "status": "validated",
   "sources": {
-    "upstream": "4f6ed46b12ca7646f779c2b0bbdac5d31759c0bc",
+    "upstream": "1e191425a78389f25093e10c3e74f72da95701bf",
     "file-tracker": "94e3d94d583b9939934d25479565d51d22e28c43",
-    "image-tracker": "b078a0d6f6ad9655c76068de7511283b509b3acf"
+    "image-tracker": "3b86842c8215fc5c8891e8f58485ef1a968e91a9"
   },
-  "dataset_sha256": "cd8ff7e625a25a5a963444df087ffbe545d46aabb8857c6ade14c56cbfab03ff",
+  "dataset_sha256": "6dec7ba085995adaf4936a7add16eb3ac891fe84250ae467af31e11a785f050e",
   "locales": [
     "en",
     "zh-CN",
@@ -156,9 +156,9 @@
     {
       "locale": "bg",
       "file": "all.json.gz",
-      "uncompressed_sha256": "3a874696a923e1903fd83e1c6ecc5bf952a1b9a21f8f48120ae6fb80d98bb34e",
-      "uncompressed_bytes": 109222492,
-      "compressed_bytes": 6188034
+      "uncompressed_sha256": "1cd695d02973251769a85a447b270b1ec9528cccabe9b5be5ad7899c55a79c71",
+      "uncompressed_bytes": 109120901,
+      "compressed_bytes": 6205613
     }
   ],
   "spelling_certified": false
