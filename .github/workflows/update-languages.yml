@@ -1,0 +1,38 @@
+name: Update languages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-languages
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      LANGUAGES: pt-BR,ru,es-ES,bg,cs,da,nl,fi,fr,de,el,hu,it,ja,ko,es-MX,no,pl,pt-PT,ro,sv,zh-TW,tr,uk,vi
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: node update.js --force --languages "$LANGUAGES"
+      - run: node group.js --force --languages "$LANGUAGES"
+      - run: |
+          find public/api -name all.json.gz -delete
+          find public/api -name all.json -size +100M -exec gzip -9n {} \;
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/api
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update languages"
+          git push
