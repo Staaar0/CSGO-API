@@ -1,0 +1,26 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          WORKFLOW_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$GH_TOKEN" ] || ! out=$(gh api -X POST "repos/$GITHUB_REPOSITORY/merge-upstream" -f branch=main 2>&1); then
+            echo "${out:-SYNC_TOKEN secret is missing}"
+            if [ -z "$GH_TOKEN" ] || grep -q 'HTTP 4' <<< "$out"; then
+              GH_TOKEN=$WORKFLOW_TOKEN gh workflow disable sync-upstream.yml -R "$GITHUB_REPOSITORY"
+            fi
+            exit 1
+          fi
+          echo "$out"
